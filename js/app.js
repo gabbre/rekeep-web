@@ -3,7 +3,7 @@ import { Store } from './store.js';
 import * as M from './model.js';
 import { loadKey, saveKey, forgetKey } from './crypto.js';
 import { openMapPicker } from './mapdialog.js';
-import { BACKGROUNDS, bgById } from './backgrounds.js';
+import { BACKGROUNDS, BG_VIEWBOX, bgById } from './backgrounds.js';
 
 const $ = (id) => document.getElementById(id);
 const darkMq = matchMedia('(prefers-color-scheme: dark)');
@@ -324,6 +324,10 @@ function chip(icon, text, { done = false, onRemove = null, onClick = null } = {}
   return el;
 }
 
+/** Illustrazione del tema a tutta scheda, ancorata in basso a destra. */
+const bgSvg = (bg) =>
+  `<svg viewBox="${BG_VIEWBOX}" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${isDark() ? bg.svgDark : bg.svg}</svg>`;
+
 /** Colore o sfondo a tema della nota (lo sfondo prevale sul colore). */
 function applyCardColor(el, n) {
   const bg = bgById(n.bg);
@@ -333,12 +337,13 @@ function applyCardColor(el, n) {
   el.classList.toggle('themed', !!bg);
   let art = [...el.children].find((ch) => ch.classList?.contains('bgart'));
   if (!bg) { art?.remove(); return; }
-  if (!art || art.dataset.bg !== bg.id) {
+  const key = bg.id + (isDark() ? ':d' : ':l');
+  if (!art || art.dataset.bg !== key) {
     art?.remove();
     art = document.createElement('div');
     art.className = 'bgart';
-    art.dataset.bg = bg.id;
-    art.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true">${bg.svg}</svg>`;
+    art.dataset.bg = key;
+    art.innerHTML = bgSvg(bg);
     el.prepend(art);
   }
 }
@@ -897,7 +902,7 @@ function renderPalette() {
     s.className = 'swatch bgsw' + (n.bg === b.id ? ' on' : '');
     s.title = b.name;
     s.style.background = isDark() ? b.dark : b.light;
-    s.innerHTML = `<svg viewBox="0 0 200 200">${b.svg}</svg>`;
+    s.innerHTML = bgSvg(b);
     s.onclick = () => { edit((x) => ({ ...x, bg: b.id }), { edited: false }); renderPalette(); };
     row2.append(s);
   }

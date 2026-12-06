@@ -351,17 +351,15 @@ input[type=range] { width: 100%; accent-color: var(--primary); }
 
 /* ---------- Sfondi a tema ---------- */
 .card.themed { min-height: 120px; }
-.bgart { position: absolute; right: 0; bottom: 0; width: min(72%, 160px); aspect-ratio: 1; pointer-events: none; opacity: .8; z-index: 0; }
+.bgart { position: absolute; inset: 0; pointer-events: none; z-index: 0; border-radius: inherit; overflow: hidden; }
 .bgart svg { width: 100%; height: 100%; display: block; }
 .card > :not(.bgart), .editor > :not(.bgart) { position: relative; z-index: 1; }
 .card > .pin { position: absolute; }
-.editor > .bgart { width: min(60%, 300px); position: absolute; }
 .editor > .palette { position: relative; }
-@media (prefers-color-scheme: dark) { .bgart { opacity: .55; } }
 .pal-title { width: 100%; font-weight: 600; font-size: 14px; margin: 4px 2px 2px; }
 .pal-row { display: flex; gap: 6px; flex-wrap: wrap; width: 100%; }
 .swatch.bgsw { width: 46px; height: 46px; overflow: hidden; padding: 0; }
-.swatch.bgsw svg { width: 40px; height: 40px; }
+.swatch.bgsw svg { width: 100%; height: 100%; display: block; }
 
 /* ---------- Anteprime link ---------- */
 .links { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 2px; }
